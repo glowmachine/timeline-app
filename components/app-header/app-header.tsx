@@ -1,19 +1,16 @@
-'use client';
-
 import { CircleQuestionMarkIcon, HomeIcon, LayersPlusIcon, LogOutIcon, MenuIcon, PlusSquareIcon, SearchIcon, SearchXIcon, SettingsIcon, StickyNotePlusIcon } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarRail } from "../ui/sidebar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import Link from "next/link";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import TimelineLinks from "./timeline-links";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import TimelineSearch from "./timeline-search";
+import { TimelineSearchProvider } from "./timeline-search-context";
+import TimelineLinks from "./timeline-links";
+import { Label } from "../ui/label";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
 
 export default function AppHeader() {
-    const [showSearch, setShowSearch] = useState(false);
-    const searchRef = useRef<HTMLInputElement | null>(null);
-
     return (
         <Sidebar collapsible='icon'>
             <SidebarHeader>
@@ -59,18 +56,27 @@ export default function AppHeader() {
                 </SidebarGroup>
 
                 <SidebarGroup className='group-data-[collapsible=icon]:hidden'>
-                    <SidebarGroupLabel>
-                        <span>My Timelines</span>
-                        <SidebarGroupAction onClick={() => setShowSearch(prev => !prev)}>
-                            {showSearch ? <SearchXIcon /> : <SearchIcon />}
-                        </SidebarGroupAction>
-                    </SidebarGroupLabel>
-                    {showSearch &&
-                        <SidebarGroupContent>
-                            <TimelineSearch searchRef={searchRef} />
-                        </SidebarGroupContent>
-                    }
-                    <TimelineLinks />
+                    <TimelineSearchProvider>
+                        <Collapsible className='group/collapsible'>
+                            <SidebarGroupLabel>
+                                <span>My Timelines</span>
+                                <SidebarGroupAction render={<CollapsibleTrigger />}
+                                    aria-label='Toggle timeline search'>
+                                    <SearchIcon className='group-data-open/collapsible:hidden' />
+                                    <SearchXIcon className='hidden group-data-open/collapsible:block' />
+                                </SidebarGroupAction>
+                            </SidebarGroupLabel>
+                            <SidebarGroupContent>
+                                <CollapsibleContent>
+                                    <Label htmlFor='timeline-search' className='sr-only'>
+                                        Timeline Search
+                                    </Label>
+                                    <TimelineSearch id='timeline-search' />
+                                </CollapsibleContent>
+                            </SidebarGroupContent>
+                        </Collapsible>
+                        <TimelineLinks />
+                    </TimelineSearchProvider>
                 </SidebarGroup>
             </SidebarContent>
 
