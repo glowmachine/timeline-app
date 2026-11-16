@@ -1,5 +1,5 @@
 import { CircleQuestionMarkIcon, HomeIcon, LayersPlusIcon, LogOutIcon, MenuIcon, PlusSquareIcon, SettingsIcon, StickyNotePlusIcon } from "lucide-react";
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarRail } from "../ui/sidebar";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarRail, SidebarTrigger } from "../ui/sidebar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +8,7 @@ import TimelineGroup from "./timeline-group/timeline-group";
 
 export default function AppHeader() {
     return (
-        <Sidebar collapsible='icon'>
+        <Sidebar>
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuButton render={<Link href='/' />} tooltip='/'
@@ -20,7 +20,7 @@ export default function AppHeader() {
                     </SidebarMenuButton>
                 </SidebarMenu>
             </SidebarHeader>
-            <SidebarContent className='overflow-hidden'>
+            <SidebarContent className='mx-4'>
                 <SidebarGroup>
                     <SidebarMenu>
                         <SidebarMenuItem>
@@ -102,8 +102,7 @@ export default function AppHeader() {
                 </SidebarMenu>
             </SidebarFooter>
 
-            <SidebarRail />
-            {/* <SidebarTrigger className='absolute bg-accent border-accent-foreground top-15 -right-4' /> */}
-        </Sidebar >
+            <SidebarTrigger className='absolute bg-accent border-accent-foreground top-15 -right-4' />
+        </Sidebar>
     );
 }
