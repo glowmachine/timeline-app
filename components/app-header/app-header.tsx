@@ -5,11 +5,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import TimelineGroup from "./timeline-group/timeline-group";
+import { MobileSidebarTrigger } from "./mobile-sidebar-trigger";
 
 export default function AppHeader() {
-    return (
+    return (<>
+        <header className='md:hidden fixed top-0 w-full p-2 bg-sidebar flex flex-row items-center'>
+            <MobileSidebarTrigger />
+            <Image src={'globe.svg'} width={30} height={30} alt={"Site Icon"} className='absolute left-1/2 -translate-x-1/2' />
+        </header>
+
         <Sidebar>
-            <SidebarHeader>
+            <SidebarHeader className='hidden md:block'>
                 <SidebarMenu>
                     <SidebarMenuButton render={<Link href='/' />} tooltip='/'
                         size='lg' className='hover:bg-transparent active:bg-transparent'>
@@ -29,31 +35,31 @@ export default function AppHeader() {
                                 <span>Main</span>
                             </SidebarMenuButton>
                         </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <DropdownMenu>
+                                <DropdownMenuContent>
+                                    <DropdownMenuItem>
+                                        <StickyNotePlusIcon />
+                                        <span>Note</span>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem>
+                                        <LayersPlusIcon />
+                                        <span>Timeline</span>
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                                <DropdownMenuTrigger render={<SidebarMenuButton />}>
+                                    <PlusSquareIcon />
+                                    <span>Add</span>
+                                </DropdownMenuTrigger>
+                            </DropdownMenu>
+                        </SidebarMenuItem>
                     </SidebarMenu>
-                    <SidebarMenuItem>
-                        <DropdownMenu>
-                            <DropdownMenuContent side='right'>
-                                <DropdownMenuItem>
-                                    <StickyNotePlusIcon />
-                                    <span>Note</span>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem>
-                                    <LayersPlusIcon />
-                                    <span>Timeline</span>
-                                </DropdownMenuItem>
-                            </DropdownMenuContent>
-                            <SidebarMenuButton render={<DropdownMenuTrigger />} tooltip='Add'>
-                                <PlusSquareIcon />
-                                <span>Add</span>
-                            </SidebarMenuButton>
-                        </DropdownMenu>
-                    </SidebarMenuItem>
                 </SidebarGroup>
 
                 <TimelineGroup />
             </SidebarContent>
 
-            <SidebarFooter className='mt-auto'>
+            <SidebarFooter className='order-first md:order-last md:mt-auto'>
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <DropdownMenu>
@@ -104,5 +110,5 @@ export default function AppHeader() {
 
             <SidebarTrigger className='absolute bg-accent border-accent-foreground top-15 -right-4' />
         </Sidebar>
-    );
+    </>);
 }
