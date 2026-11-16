@@ -5,15 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import TimelineGroup from "./timeline-group/timeline-group";
-import { MobileSidebarTrigger } from "./mobile-sidebar-trigger";
 
 export default function AppHeader() {
-    return (<>
-        <header className='md:hidden fixed top-0 w-full p-2 bg-sidebar flex flex-row items-center'>
-            <MobileSidebarTrigger />
-            <Image src={'globe.svg'} width={30} height={30} alt={"Site Icon"} className='absolute left-1/2 -translate-x-1/2' />
-        </header>
-
+    return (
         <Sidebar>
             <SidebarHeader className='hidden md:block'>
                 <SidebarMenu>
@@ -110,5 +104,5 @@ export default function AppHeader() {
 
             <SidebarTrigger className='absolute bg-accent border-accent-foreground top-15 -right-4' />
         </Sidebar>
-    </>);
+    );
 }
