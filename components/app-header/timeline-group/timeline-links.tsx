@@ -1,17 +1,13 @@
-import { timeline, timelines as placeholderData } from "@/lib/placeholder-data";
 import { LineDotRightHorizontalIcon } from "lucide-react";
 import { useTimelineSearch } from "./timeline-search-context";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
+import { timelines } from "@/app/lib/placeholder-data";
 
-interface TimelineLinksProps {
-    timelines?: timeline[],
-    count?: number,
-}
-export default function TimelineLinks({ timelines }: TimelineLinksProps) {
+export default function TimelineLinks() {
     const { query, count, setCount } = useTimelineSearch();
     const filteredData = query === ''
-        ? placeholderData
-        : placeholderData.filter(data => data.title.toLowerCase()
+        ? timelines
+        : timelines.filter(data => data.title.toLowerCase()
             .includes(query.toLowerCase()));
 
     return (<>
