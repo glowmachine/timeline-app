@@ -1,9 +1,9 @@
 'use client';
 
-import { debounce } from "@/lib/debounce";
 import { useMemo } from "react";
 import { useTimelineSearch } from "./timeline-search-context";
 import { Input } from "@/components/ui/input";
+import { debounce } from "@/app/lib/debounce";
 
 const styleClearButton = `[&::-webkit-search-cancel-button]:hidden`;
 
