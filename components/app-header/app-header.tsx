@@ -8,7 +8,7 @@ import TimelineGroup from "./timeline-group/timeline-group";
 
 export default function AppHeader() {
     return (
-        <Sidebar>
+        <Sidebar className=''>
             <SidebarHeader className='hidden md:block'>
                 <SidebarMenu>
                     <SidebarMenuButton render={<Link href='/' />} tooltip='/'
