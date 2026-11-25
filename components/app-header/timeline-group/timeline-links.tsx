@@ -1,24 +1,26 @@
 import { LineDotRightHorizontalIcon } from "lucide-react";
-import { useTimelineSearch } from "./timeline-search-context";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import { timelines } from "@/app/lib/placeholder-data";
+import { Timeline } from "@/app/lib/definitions";
+import Link from "next/link";
+import { useState } from "react";
 
-export default function TimelineLinks() {
-    const { query, count, setCount } = useTimelineSearch();
-    const filteredData = query === ''
-        ? timelines
-        : timelines.filter(data => data.title.toLowerCase()
-            .includes(query.toLowerCase()));
+interface TimelineLinksProps {
+    timelines: Timeline[],
+}
+export default function TimelineLinks({ timelines }: TimelineLinksProps) {
+    const [count, setCount] = useState(5);
 
     return (<>
-        {filteredData.slice(0, count).map(timeline =>
+        {timelines.slice(0, count).map(timeline =>
             <SidebarMenuItem key={timeline.id}>
-                <SidebarMenuButton size='sm'>
+                <SidebarMenuButton size='sm'
+                    render={<Link href={`/timeline/${timeline.id}`} />}
+                >
                     <LineDotRightHorizontalIcon />
                     <span>{timeline.title}</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>)}
-        {count < filteredData.length &&
+        {count < timelines.length &&
             <SidebarMenuItem>
                 <SidebarMenuButton size='sm'
                     onClick={() => setCount(prev => prev + 5)}>
