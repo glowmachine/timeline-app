@@ -1,10 +1,13 @@
 export function debounce<T extends (...args: any[]) => any>(
     callback: T, delay: number) {
 
-    let id: ReturnType<typeof setTimeout>;
+    let timeout: ReturnType<typeof setTimeout>;
 
-    return function (...args: Parameters<T>) {
-        clearTimeout(id);
-        id = setTimeout(() => callback(...args), delay);
+    function debounced(...args: Parameters<T>) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => callback(...args), delay);
     }
+    debounced.cancel = () => clearTimeout(timeout);
+
+    return debounced;
 }
