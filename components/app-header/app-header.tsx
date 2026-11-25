@@ -5,8 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import TimelineGroup from "./timeline-group/timeline-group";
+import { fetchTimelines } from "@/app/lib/data";
 
-export default function AppHeader() {
+export default async function AppHeader() {
+    const userId = 'abc123';
+    const { data: timelines } = await fetchTimelines(userId);
+
     return (
         <Sidebar>
             <SidebarTrigger className='absolute bg-accent border-accent-foreground top-15 -right-4' />
@@ -51,7 +55,7 @@ export default function AppHeader() {
                             </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarGroup>
-                    <TimelineGroup />
+                    <TimelineGroup timelines={timelines} />
                 </SidebarContent>
                 <SidebarFooter className='order-first md:order-last md:mt-auto'>
                     <SidebarMenu>

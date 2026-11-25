@@ -1,21 +1,14 @@
-'use client';
-
-import { useMemo } from "react";
-import { useTimelineSearch } from "./timeline-search-context";
+import { Dispatch, SetStateAction } from "react";
 import { Input } from "@/components/ui/input";
-import { debounce } from "@/app/lib/debounce";
 
 const styleClearButton = `[&::-webkit-search-cancel-button]:hidden`;
 
 interface TimelineSearchProps {
-    id: string
+    id: string,
+    query: string,
+    setQuery: Dispatch<SetStateAction<string>>,
 }
-export default function TimelineSearch({ id }: TimelineSearchProps) {
-    const { input, setInput, setQuery } = useTimelineSearch();
-    const debouncedSetQuery = useMemo(
-        () => debounce((value: string) => setQuery(value), 500)
-        , [setQuery]);
-
+export default function TimelineSearch({ id, query, setQuery }: TimelineSearchProps) {
     return (
         <Input
             id={id}
@@ -23,11 +16,8 @@ export default function TimelineSearch({ id }: TimelineSearchProps) {
             placeholder='Search...'
             className={`rounded-sm ${styleClearButton}`}
             autoFocus
-            value={input}
-            onChange={(e => {
-                setInput(e.target.value);
-                debouncedSetQuery(e.target.value);
-            })}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
         />
     );
 }
