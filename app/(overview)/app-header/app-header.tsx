@@ -4,12 +4,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal
 import Link from "next/link";
 import Image from "next/image";
 import TimelineGroup from "./timeline-group/timeline-group";
-import { fetchTimelines } from "@/app/lib/data";
+import { getUserTimelines } from "@/app/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default async function AppHeader() {
     const userId = 'abc123';
-    const { data: timelines } = await fetchTimelines(userId);
+    const timelines = await getUserTimelines(userId);
 
     return (
         <Sidebar className='h-full'>
