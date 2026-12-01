@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         <Image src={'/globe.svg'} width={30} height={30} alt={"Site Icon"} />
                     </Link>
                 </header>
-                <div className='mx-auto mt-(--header-height-mobile) md:mt-0 p-2 md:p-4'>
+                <div className='w-full mt-(--header-height-mobile) md:mt-0 p-2 md:p-4'>
                     {children}
                 </div>
             </SidebarInset>
