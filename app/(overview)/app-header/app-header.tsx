@@ -12,7 +12,7 @@ export default async function AppHeader() {
     const { data: timelines } = await fetchTimelines(userId);
 
     return (
-        <Sidebar>
+        <Sidebar className='h-full'>
             <SidebarTrigger className='absolute bg-accent border-accent-foreground top-15 -right-4' />
             <div className='flex flex-col h-full group-data-[collapsible=offcanvas]:invisible transition-[visibility] duration-200'>
                 <SidebarHeader className='hidden md:block'>
