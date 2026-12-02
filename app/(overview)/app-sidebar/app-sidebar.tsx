@@ -7,7 +7,7 @@ import TimelineGroup from "./timeline-group/timeline-group";
 import { getUserTimelines } from "@/app/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-export default async function AppHeader() {
+export default async function AppSidebar() {
     const userId = 'abc123';
     const timelines = await getUserTimelines(userId);
 

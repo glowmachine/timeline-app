@@ -1,13 +1,13 @@
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import AppHeader from "./app-header/app-header";
-import { MobileSidebarTrigger } from "./app-header/mobile-sidebar-trigger";
+import AppSidebar from "./app-sidebar/app-sidebar";
+import { MobileSidebarTrigger } from "./app-sidebar/mobile-sidebar-trigger";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (
         <SidebarProvider>
-            <AppHeader />
+            <AppSidebar />
             <SidebarInset>
                 <header className='md:hidden fixed z-9 w-full h-(--header-height-mobile) px-5 bg-sidebar flex flex-row items-center'>
                     <MobileSidebarTrigger />
