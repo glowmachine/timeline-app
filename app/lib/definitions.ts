@@ -19,7 +19,7 @@ export type Post = {
     id: string,
     timeline_id: string,
     date_created: string,
-    date: string,
+    date: Date,
     title: string,
     body: string,
     link?: string
