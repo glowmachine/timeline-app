@@ -2,9 +2,8 @@ export type User = {
     id: string,
     date_created: string,
     email: string,
+    password: string,
     username: string,
-    password_hash: string,
-    display_name: string,
 }
 
 export type Timeline = {
@@ -20,9 +19,9 @@ export type Post = {
     id: string,
     timeline_id: string,
     date_created: string,
+    date: string,
     title: string,
     body: string,
-    timestamptz: string,
     link?: string
-    sort_order: number,
+    sort_order?: number,
 }

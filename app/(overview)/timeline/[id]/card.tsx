@@ -25,7 +25,7 @@ export default function Post({ data }: PostProps) {
                 </DropdownMenu>
 
                 <header>
-                    <h1 className='text-sm'>{data.timestamptz}</h1>
+                    <h1 className='text-sm'>{data.date}</h1>
                     <h2 className='font-semibold md:text-lg'>{data.title}</h2>
                 </header>
                 <section className='mr-2 flex items-start'>
