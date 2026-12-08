@@ -1,36 +1,69 @@
 import { cache } from "react";
-import { users, timelines, posts } from "./placeholder-data";
+import { Post, Timeline, User } from "./definitions";
+import sql from "./db";
 
 async function fetchUser(userId: string) {
+    let data: User[];
     try {
-        const data = users.find(user => user.id === userId);
-        return data;
+        data = await sql<User[]>`
+            SELECT *
+            FROM users
+            where id = ${userId}
+        `;
+
     } catch (error) {
         console.error('Database Error:', error);
         throw new Error('Failed to fetch user data.');
     }
+
+    if (data.length === 0) {
+        throw new Error('User not found.');
+    }
+    else {
+        return data[0];
+    }
 }
 async function fetchUserTimelines(userId: string) {
     try {
-        const data = timelines.filter(timeline => timeline.user_id === userId);
+        const data = await sql<Timeline[]>`
+            SELECT *
+            FROM timelines
+            WHERE user_id = ${userId}
+        `
         return data;
-    } catch (error) {
-        console.error('Database Error:', error);
+    }
+    catch (error) {
+        console.error(error)
         throw new Error('Failed to fetch timeline data.');
     }
 }
 async function fetchTimeline(timelineId: string) {
+    let data: Timeline[];
     try {
-        const data = timelines.find(timeline => timeline.id === timelineId);
-        return data;
+        data = await sql<Timeline[]>`
+            SELECT *
+            FROM timelines
+            WHERE id = ${timelineId}
+        `;
     } catch (error) {
         console.error('Database Error:', error);
         throw new Error('Failed to fetch timeline data.');
     }
+
+    if (data.length === 0) {
+        throw new Error('User not found.');
+    }
+    else {
+        return data[0];
+    }
 }
 async function fetchTimelinePosts(timelineId: string) {
     try {
-        const data = posts.filter(post => post.timeline_id === timelineId);
+        const data = await sql<Post[]>`
+            SELECT *
+            FROM posts
+            WHERE timeline_id = ${timelineId}
+        `
         return data;
     } catch (error) {
         console.error('Database Error:', error);
