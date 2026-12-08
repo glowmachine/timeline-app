@@ -2,11 +2,9 @@ import { type Post } from "@/app/lib/definitions";
 import { EllipsisIcon, ExternalLinkIcon, GitBranchPlusIcon, ShareIcon } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { formatDate } from "@/app/lib/utils";
 
-interface PostProps {
-    data: Post;
-}
-export default function Post({ data }: PostProps) {
+export default function Post({ data }: { data: Post }) {
     return (
         <div className='p-2 flex flex-row gap-2 not-last:border-b hover:bg-accent/50' key={data.id}>
             <article className='grow relative flex flex-col gap-3'>
@@ -25,7 +23,7 @@ export default function Post({ data }: PostProps) {
                 </DropdownMenu>
 
                 <header>
-                    <h1 className='text-sm'>{data.date}</h1>
+                    <h1 className='text-sm'>{formatDate(data.date)}</h1>
                     <h2 className='font-semibold md:text-lg'>{data.title}</h2>
                 </header>
                 <section className='mr-2 flex items-start'>
