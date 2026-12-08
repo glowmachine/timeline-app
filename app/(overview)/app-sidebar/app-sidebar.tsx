@@ -4,13 +4,12 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal
 import Link from "next/link";
 import Image from "next/image";
 import TimelineGroup from "./timeline-group/timeline-group";
-import { getUserTimelines } from "@/app/lib/data";
+import { getUser, getUserTimelines } from "@/app/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { users } from "@/app/lib/placeholder-data";
 
 export default async function AppSidebar() {
-    const userId = users[0].id;
-    const timelines = await getUserTimelines(userId);
+    const user = await getUser('ba8ba4a8-3d5f-434a-b1e7-25e3a5358fb1');
+    const timelines = await getUserTimelines(user.id);
 
     return (
         <Sidebar className='h-full'>
@@ -93,8 +92,8 @@ export default async function AppSidebar() {
                                         <AvatarFallback>CN</AvatarFallback>
                                     </Avatar>
                                     <div className='flex flex-col text-xs'>
-                                        <span>Jane Doe</span>
-                                        <span>@username1234</span>
+                                        <span>@{user.username}</span>
+                                        <span>{user.email}</span>
                                     </div>
                                 </SidebarMenuButton>
                                 <SidebarMenuAction render={<DropdownMenuTrigger />}

@@ -3,11 +3,14 @@ import AppSidebar from "./app-sidebar/app-sidebar";
 import { MobileSidebarTrigger } from "./app-sidebar/mobile-sidebar-trigger";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
     return (
         <SidebarProvider>
-            <AppSidebar />
+            <Suspense>
+                <AppSidebar />
+            </Suspense>
             <SidebarInset>
                 <header className='md:hidden fixed z-9 w-full h-(--header-height-mobile) px-5 bg-sidebar flex flex-row items-center'>
                     <MobileSidebarTrigger />
