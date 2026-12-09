@@ -1,26 +1,14 @@
 import { type Post } from "@/app/lib/definitions";
-import { EllipsisIcon, ExternalLinkIcon, GitBranchPlusIcon, ShareIcon } from "lucide-react";
+import { ExternalLinkIcon, GitBranchPlusIcon, ShareIcon } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { formatDate } from "@/app/lib/utils";
+import CardOptions from "./card-options";
 
 export default function Post({ data }: { data: Post }) {
     return (
         <div className='p-2 flex flex-row gap-2 not-last:border-b hover:bg-accent/50' key={data.id}>
             <article className='grow relative flex flex-col gap-3'>
-                <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button size='icon' variant='ghost'
-                        className='absolute top-0 right-0 hover:bg-accent-foreground/20' />}
-                    >
-                        <EllipsisIcon />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuGroup>
-                            <DropdownMenuItem>Edit</DropdownMenuItem>
-                            <DropdownMenuItem variant='destructive'>Delete</DropdownMenuItem>
-                        </DropdownMenuGroup>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                <CardOptions data={data} />
 
                 <header>
                     <h1 className='text-sm'>{formatDate(data.date)}</h1>
