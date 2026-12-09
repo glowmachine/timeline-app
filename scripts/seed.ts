@@ -42,7 +42,7 @@ async function seedTimelines(tx: TransactionSql) {
   await tx`
     CREATE TABLE IF NOT EXISTS timelines (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-      user_id UUID NOT NULL,
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       title VARCHAR(255) NOT NULL,
       description TEXT NOT NULL,
@@ -80,7 +80,7 @@ async function seedPosts(tx: TransactionSql) {
   await tx`
       CREATE TABLE IF NOT EXISTS posts (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-        timeline_id UUID NOT NULL,
+        timeline_id UUID NOT NULL REFERENCES timelines(id) ON DELETE CASCADE,
         date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         date DATE NOT NULL DEFAULT NOW(),
         title VARCHAR(255) NOT NULL,
