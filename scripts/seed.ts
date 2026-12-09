@@ -4,7 +4,7 @@ import { posts, timelines, users } from '@/app/lib/placeholder-data';
 import { TransactionSql } from 'postgres';
 
 async function seedUsers(tx: TransactionSql) {
-  await sql`
+  await tx`
     CREATE TABLE IF NOT EXISTS users (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -16,7 +16,7 @@ async function seedUsers(tx: TransactionSql) {
   const insertedUsers = await Promise.all(
     users.map(async (user) => {
       const hashedPassword = await bcrypt.hash(user.password, 10);
-      return sql`
+      return tx`
         INSERT INTO users (
           id, 
           date_created, 
@@ -39,7 +39,7 @@ async function seedUsers(tx: TransactionSql) {
 }
 
 async function seedTimelines(tx: TransactionSql) {
-  await sql`
+  await tx`
     CREATE TABLE IF NOT EXISTS timelines (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       user_id UUID NOT NULL,
@@ -52,7 +52,7 @@ async function seedTimelines(tx: TransactionSql) {
 
   const insertedTimelines = await Promise.all(
     timelines.map(
-      (timeline) => sql`
+      (timeline) => tx`
         INSERT INTO timelines (
           id, 
           user_id, 
@@ -77,7 +77,7 @@ async function seedTimelines(tx: TransactionSql) {
 }
 
 async function seedPosts(tx: TransactionSql) {
-  await sql`
+  await tx`
       CREATE TABLE IF NOT EXISTS posts (
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         timeline_id UUID NOT NULL,
@@ -91,7 +91,7 @@ async function seedPosts(tx: TransactionSql) {
   `;
   const insertedPosts = await Promise.all(
     posts.map(async (post) => {
-      return sql`INSERT INTO posts (
+      return tx`INSERT INTO posts (
         id,
         timeline_id,
         date_created,
@@ -117,11 +117,11 @@ async function seedPosts(tx: TransactionSql) {
 }
 
 async function seedDatabase() {
-  await sql.begin((tx) => [
-    seedUsers(tx),
-    seedTimelines(tx),
-    seedPosts(tx),
-  ]);
+  await sql.begin(async (tx) => {
+    await seedUsers(tx);
+    await seedTimelines(tx);
+    await seedPosts(tx);
+  });
 }
 
 seedDatabase()
