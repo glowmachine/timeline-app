@@ -1,6 +1,6 @@
 import { getTimeline } from "@/app/lib/data";
 import NotFound from "./not-found";
-import HeaderOptions from "./header-options";
+import HeaderOptions from "./ui/header-options";
 
 export default async function Header({ params }: { params: Promise<{ id: string }> }) {
     const { id: timelineId } = await params;
