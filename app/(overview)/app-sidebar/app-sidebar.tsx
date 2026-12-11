@@ -6,6 +6,7 @@ import Image from "next/image";
 import TimelineGroup from "./timeline-group/timeline-group";
 import { getUser, getUserTimelines } from "@/app/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import AddDropdown from "./add-dropdown";
 
 export default async function AppSidebar() {
     const user = await getUser('ba8ba4a8-3d5f-434a-b1e7-25e3a5358fb1');
@@ -30,28 +31,12 @@ export default async function AppSidebar() {
                     <SidebarGroup>
                         <SidebarMenu>
                             <SidebarMenuItem>
-                                <SidebarMenuButton tooltip='Main'>
-                                    <HomeIcon />
-                                    <span>Main</span>
+                                <SidebarMenuButton>
+                                    <HomeIcon /><span>Main</span>
                                 </SidebarMenuButton>
                             </SidebarMenuItem>
                             <SidebarMenuItem>
-                                <DropdownMenu>
-                                    <DropdownMenuContent>
-                                        <DropdownMenuItem>
-                                            <StickyNotePlusIcon />
-                                            <span>Note</span>
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem>
-                                            <LayersPlusIcon />
-                                            <span>Timeline</span>
-                                        </DropdownMenuItem>
-                                    </DropdownMenuContent>
-                                    <DropdownMenuTrigger render={<SidebarMenuButton />}>
-                                        <PlusSquareIcon />
-                                        <span>Add</span>
-                                    </DropdownMenuTrigger>
-                                </DropdownMenu>
+                                <AddDropdown />
                             </SidebarMenuItem>
                         </SidebarMenu>
                     </SidebarGroup>
