@@ -8,12 +8,10 @@ import TimelineLinks from "./timeline-links";
 import TimelineSearch from "./timeline-search";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTimelineGroup } from "./use-timeline-group";
-import { Timeline } from "@/app/lib/definitions";
+import { useTimelines } from "../timelines-context";
 
-interface TimelineGroupProps {
-    timelines: Timeline[],
-}
-export default function TimelineGroup({ timelines }: TimelineGroupProps) {
+export default function TimelineGroup() {
+    const timelines = useTimelines();
     const { query, setQuery, filteredTimelines } = useTimelineGroup({ timelines });
 
     return (
