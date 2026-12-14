@@ -6,7 +6,8 @@ import Image from "next/image";
 import TimelineGroup from "./timeline-group/timeline-group";
 import { getUser, getUserTimelines } from "@/app/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import AddDropdown from "./add-dropdown";
+import { TimelinesProvider } from "./timelines-context";
+import AddDropdown from "./add-dropdown/add-dropdown";
 
 export default async function AppSidebar() {
     const user = await getUser('ba8ba4a8-3d5f-434a-b1e7-25e3a5358fb1');
@@ -27,21 +28,23 @@ export default async function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenu>
                 </SidebarHeader>
-                <SidebarContent className='mx-4'>
-                    <SidebarGroup>
-                        <SidebarMenu>
-                            <SidebarMenuItem>
-                                <SidebarMenuButton>
-                                    <HomeIcon /><span>Main</span>
-                                </SidebarMenuButton>
-                            </SidebarMenuItem>
-                            <SidebarMenuItem>
-                                <AddDropdown />
-                            </SidebarMenuItem>
-                        </SidebarMenu>
-                    </SidebarGroup>
-                    <TimelineGroup timelines={timelines} />
-                </SidebarContent>
+                <TimelinesProvider timelines={timelines}>
+                    <SidebarContent className='mx-4'>
+                        <SidebarGroup>
+                            <SidebarMenu>
+                                <SidebarMenuItem>
+                                    <SidebarMenuButton>
+                                        <HomeIcon /><span>Main</span>
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                                {/* <SidebarMenuItem>
+                                    <AddDropdown />
+                                </SidebarMenuItem> */}
+                            </SidebarMenu>
+                        </SidebarGroup>
+                        <TimelineGroup />
+                    </SidebarContent>
+                </TimelinesProvider>
                 <SidebarFooter className='order-first md:order-last md:mt-auto'>
                     <SidebarMenu>
                         <SidebarMenuItem>
