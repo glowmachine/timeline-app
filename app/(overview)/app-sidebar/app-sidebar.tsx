@@ -1,4 +1,4 @@
-import { CircleQuestionMarkIcon, HomeIcon, LayersPlusIcon, LogOutIcon, MenuIcon, PlusSquareIcon, SettingsIcon, StickyNotePlusIcon } from "lucide-react";
+import { CircleQuestionMarkIcon, HomeIcon, LogOutIcon, MenuIcon, SettingsIcon } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader, SidebarMenu, SidebarMenuAction, SidebarMenuButton, SidebarMenuItem, SidebarTrigger } from "@/components/ui/sidebar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import TimelineGroup from "./timeline-group/timeline-group";
 import { getUser, getUserTimelines } from "@/app/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { TimelinesProvider } from "./timelines-context";
-import AddDropdown from "./add-dropdown/add-dropdown";
+import AddDialog from "./add-dialog/add-dialog";
 
 export default async function AppSidebar() {
     const user = await getUser('ba8ba4a8-3d5f-434a-b1e7-25e3a5358fb1');
@@ -37,9 +37,9 @@ export default async function AppSidebar() {
                                         <HomeIcon /><span>Main</span>
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
-                                {/* <SidebarMenuItem>
-                                    <AddDropdown />
-                                </SidebarMenuItem> */}
+                                <SidebarMenuItem>
+                                    <AddDialog />
+                                </SidebarMenuItem>
                             </SidebarMenu>
                         </SidebarGroup>
                         <TimelineGroup />
