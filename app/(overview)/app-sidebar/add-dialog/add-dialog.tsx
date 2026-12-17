@@ -1,32 +1,25 @@
 'use client';
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { createPost } from "@/app/lib/actions";
+import { AddFormState, createPost } from "@/app/lib/actions";
 import { useTimelines } from "../timelines-context";
 import { DatePicker } from "./date-picker";
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { PlusSquareIcon } from "lucide-react";
 
-export default function AddFormDialog() {
+export default function AddDialog() {
     const [open, setOpen] = useState(false);
 
-    const timelines = useTimelines();
-    const selectItems = timelines.map(timeline => ({
-        label: timeline.title,
-        value: timeline.id,
-    }));
-
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog onOpenChange={setOpen} open={open}>
             <DialogTrigger render={
                 <SidebarMenuButton>
-                    <PlusSquareIcon />
-                    <span>Add</span>
+                    <PlusSquareIcon />Add
                 </SidebarMenuButton>
             }>
             </DialogTrigger>
@@ -34,56 +27,121 @@ export default function AddFormDialog() {
                 <DialogHeader>
                     <DialogTitle>Note</DialogTitle>
                 </DialogHeader>
-                <form action={createPost}>
-                    <FieldSet>
-                        <FieldGroup>
-                            <Field>
-                                <FieldLabel htmlFor="timeline">Timeline</FieldLabel>
-                                {/* <FieldDescription>Select a timeline.</FieldDescription> */}
-                                <Select name="timeline" items={selectItems}>
-                                    <SelectTrigger>
-                                        <SelectValue />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectGroup>
-                                            {selectItems.map((item) => (
-                                                <SelectItem key={item.value} value={item.value}>
-                                                    {item.label}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectGroup>
-                                    </SelectContent>
-                                </Select>
-                            </Field>
-                            {/* <DatePicker setDateField={setDateField} /> */}
-                            <DatePicker />
-                            <Field>
-                                <FieldLabel htmlFor="title">Title</FieldLabel>
-                                {/* <FieldDescription>Give the event a name.</FieldDescription> */}
-                                <Input id="title" name="title" autoComplete="off" />
-                            </Field>
-                            <Field>
-                                <FieldLabel htmlFor="body">Body</FieldLabel>
-                                {/* <FieldDescription>Give the event a description.</FieldDescription> */}
-                                <Input id="body" name="body" autoComplete="off" />
-                            </Field>
-                            <Field>
-                                <FieldLabel htmlFor="link">Link</FieldLabel>
-                                {/* <FieldDescription>Give the event a source.</FieldDescription> */}
-                                <Input id="link" name="link" autoComplete="off" />
-                            </Field>
-                            <Field orientation="horizontal">
-                                <DialogClose render={
-                                    <Button type="submit">Add</Button>
-                                } />
-                                <DialogClose render={
-                                    <Button type="button" variant="outline">Cancel</Button>
-                                } />
-                            </Field>
-                        </FieldGroup>
-                    </FieldSet>
-                </form>
+                <AddForm closeDialog={() => setOpen(false)} />
             </DialogContent>
         </Dialog>
+    );
+}
+
+function AddForm({ closeDialog }: { closeDialog: () => void }) {
+    const timelines = useTimelines();
+    const selectItems = timelines.map(timeline => ({
+        label: timeline.title,
+        value: timeline.id,
+    }));
+
+    const initialState: AddFormState = {
+        data: {
+            timeline_id: '',
+            date: '',
+            title: '',
+            body: '',
+            link: '',
+        },
+        errors: {}
+    };
+    const [state, formAction, isPending] = useActionState(
+        async (prevState: AddFormState, formData: FormData) => {
+            const result = await createPost(prevState, formData);
+            if (!result.errors) {
+                closeDialog();
+            }
+            return result;
+        }, initialState
+    );
+
+    return (
+        <form action={formAction} noValidate>
+            <FieldSet>
+                <FieldGroup>
+                    <Field>
+                        <div className='flex items-center gap-2'>
+                            <FieldLabel htmlFor="timeline">Timeline</FieldLabel>
+                            <FieldError
+                                errors={
+                                    state.errors?.timeline_id?.map(message => ({ message }))
+                                } />
+                        </div>
+                        <Select name="timeline_id" items={selectItems}>
+                            <SelectTrigger>
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectGroup>
+                                    {selectItems.map((item) => (
+                                        <SelectItem key={item.value} value={item.value}>
+                                            {item.label}
+                                        </SelectItem>
+                                    ))}
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+                    </Field>
+                    <DatePicker />
+                    <Field>
+                        <div className='flex items-center gap-2'>
+                            <FieldLabel htmlFor="title">Title</FieldLabel>
+                            <FieldError
+                                errors={
+                                    state.errors?.title?.map(message => ({ message }))
+                                } />
+                        </div>
+                        <Input
+                            id="title"
+                            name="title"
+                            autoComplete="off"
+                            key={state.data.title}
+                            defaultValue={state.data.title}
+                        />
+                    </Field>
+                    <Field>
+                        <div className='flex items-center gap-2'>
+                            <FieldLabel htmlFor="body">Body</FieldLabel>
+                            <FieldError errors={
+                                state.errors?.body?.map(message => ({ message }))
+                            } />
+                        </div>
+                        <Input
+                            id="body"
+                            name="body"
+                            autoComplete="off"
+                            key={state.data.body}
+                            defaultValue={state.data.body}
+                        />
+                    </Field>
+                    <Field>
+                        <div className='flex items-center gap-2'>
+                            <FieldLabel htmlFor="link">Link</FieldLabel>
+                            <FieldError errors={
+                                state.errors?.link?.map(message => ({ message }))
+                            } />
+                        </div>
+                        <Input
+                            id="link"
+                            name="link"
+                            autoComplete="off"
+                            key={state.data.link}
+                            defaultValue={state.data.link}
+                        />
+                    </Field>
+                    <Field orientation="horizontal" className="justify-end">
+                        <Button type="submit" disabled={isPending}>{isPending ? 'Adding...' : 'Add'}</Button>
+                        <DialogClose render={
+                            <Button type="button" variant="outline">Cancel</Button>
+                        } />
+                    </Field>
+                </FieldGroup>
+            </FieldSet>
+        </form>
     );
 }
