@@ -12,7 +12,6 @@ export type Timeline = {
     date_created: string,
     title: string,
     description: string,
-    sort_order: number,
 }
 
 export type Post = {

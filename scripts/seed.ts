@@ -45,8 +45,7 @@ async function seedTimelines(tx: TransactionSql) {
       user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       date_created TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       title VARCHAR(255) NOT NULL,
-      description TEXT NOT NULL,
-      sort_order INT NOT NULL
+      description TEXT NOT NULL
       );
   `;
 
@@ -58,16 +57,14 @@ async function seedTimelines(tx: TransactionSql) {
           user_id, 
           date_created, 
           title, 
-          description, 
-          sort_order
+          description
         )
         VALUES (
           ${timeline.id}, 
           ${timeline.user_id}, 
           ${timeline.date_created}, 
           ${timeline.title}, 
-          ${timeline.description}, 
-          ${timeline.sort_order}
+          ${timeline.description}
         )
         ON CONFLICT (id) DO NOTHING;
       `,

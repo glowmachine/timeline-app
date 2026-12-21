@@ -17,7 +17,7 @@ export const timelines: Timeline[] = [
         date_created: '2026-12-01 03:59:01.000+00:00',
         title: 'Main',
         description: 'This is my timeline.',
-        sort_order: 0,
+        // sort_order: 0,
     },
     {
         id: 'c6342e2a-0712-47b9-8bae-42fdf318771b',
@@ -25,7 +25,7 @@ export const timelines: Timeline[] = [
         date_created: '2026-12-01 04:59:01.000+00:00',
         title: 'US History',
         description: 'A timeline of when each state of the USA was founded.',
-        sort_order: 1,
+        // sort_order: 1,
     },
     {
         id: 'fd56401e-752c-479a-83d0-5fb2123eb9bb',
@@ -33,7 +33,7 @@ export const timelines: Timeline[] = [
         date_created: '2026-12-01 02:59:01.000+00:00',
         title: 'Final Fantasy XIV',
         description: 'A timeline of events from FFXIV, the the critically acclaimed MMORPG Final Fantasy XIV with an expanded free trial which you can play through the entirety of A Realm Reborn and the award-winning Heavensward expansion and also the award-winning Stormblood exansion and also the award-winning Shadowbringers exansions up to level 80 for free with no restrictions on playtime.',
-        sort_order: 2,
+        // sort_order: 2,
     },
     {
         id: '85b37da2-2d1c-4c9d-96ca-2a29b17c3db6',
@@ -41,7 +41,7 @@ export const timelines: Timeline[] = [
         date_created: '2026-12-01 01:59:01.000+00:00',
         title: 'Australia',
         description: 'A timeline of when each state of Australia was established.',
-        sort_order: 2,
+        // sort_order: 2,
     },
     {
         id: '1c9aca73-5f63-4881-9b9b-aabd4a8abe22',
@@ -49,7 +49,7 @@ export const timelines: Timeline[] = [
         date_created: '2026-12-01 05:59:01.000+00:00',
         title: 'Empty',
         description: 'This is a timeline with no events.',
-        sort_order: 3,
+        // sort_order: 3,
     },
 ];
 
