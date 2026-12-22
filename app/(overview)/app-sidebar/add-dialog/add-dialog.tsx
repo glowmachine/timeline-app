@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AddFormState, createPost } from "@/app/lib/actions";
+import { AddFormState, addFormHandler } from "@/app/lib/actions";
 import { useTimelines } from "../timelines-context";
 import { DatePicker } from "./date-picker";
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
-import { PlusSquareIcon } from "lucide-react";
+import { PinIcon, PlusSquareIcon } from "lucide-react";
 
 export default function AddDialog() {
     const [open, setOpen] = useState(false);
@@ -25,24 +25,26 @@ export default function AddDialog() {
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Note</DialogTitle>
+                    <DialogTitle className='flex items-center gap-2'><PinIcon />Note</DialogTitle>
                 </DialogHeader>
-                <AddForm closeDialog={() => setOpen(false)} />
+                <Form closeDialog={() => setOpen(false)} />
             </DialogContent>
         </Dialog>
     );
 }
 
-function AddForm({ closeDialog }: { closeDialog: () => void }) {
+function Form({ closeDialog }: { closeDialog: () => void }) {
     const timelines = useTimelines();
     const selectItems = timelines.map(timeline => ({
         label: timeline.title,
         value: timeline.id,
     }));
+    const [timelineMode, setTimelineMode] = useState<'select' | 'create'>('select');
 
     const initialState: AddFormState = {
         data: {
-            timeline_id: '',
+            timelineId: '',
+            timelineName: '',
             date: '',
             title: '',
             body: '',
@@ -52,7 +54,7 @@ function AddForm({ closeDialog }: { closeDialog: () => void }) {
     };
     const [state, formAction, isPending] = useActionState(
         async (prevState: AddFormState, formData: FormData) => {
-            const result = await createPost(prevState, formData);
+            const result = await addFormHandler(prevState, formData);
             if (!result.errors) {
                 closeDialog();
             }
@@ -67,25 +69,44 @@ function AddForm({ closeDialog }: { closeDialog: () => void }) {
                     <Field>
                         <div className='flex items-center gap-2'>
                             <FieldLabel htmlFor="timeline">Timeline</FieldLabel>
-                            <FieldError
-                                errors={
-                                    state.errors?.timeline_id?.map(message => ({ message }))
-                                } />
+                            <Button size='xs' variant='secondary' onClick={() =>
+                                setTimelineMode(prev => prev === 'select' ? 'create' : 'select')
+                            }>
+                                {timelineMode === 'select' ? 'Select' : 'Create'}
+                            </Button>
+                            <input type="hidden" name="timeline_mode" value={timelineMode} />
+                            <FieldError errors={(state.errors?.timeline?.map(message => ({ message })))} />
                         </div>
-                        <Select name="timeline_id" items={selectItems}>
-                            <SelectTrigger>
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectGroup>
-                                    {selectItems.map((item) => (
-                                        <SelectItem key={item.value} value={item.value}>
-                                            {item.label}
-                                        </SelectItem>
-                                    ))}
-                                </SelectGroup>
-                            </SelectContent>
-                        </Select>
+                        {timelineMode === 'select'
+                            ? <Select
+                                id='timeline'
+                                name='timelineId'
+                                items={selectItems}
+                            >
+                                <SelectTrigger>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        {selectItems.map((item) => (
+                                            <SelectItem
+                                                key={item.value}
+                                                value={item.value}
+                                            >
+                                                {item.label}
+                                            </SelectItem>
+                                        ))}
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                            : <Input
+                                id='timeline'
+                                name='timelineName'
+                                placeholder='New Timeline'
+                                autoComplete='off'
+                                key={state.data.timelineName}
+                                defaultValue={state.data.timelineName}
+                            />}
                     </Field>
                     <DatePicker />
                     <Field>
@@ -135,7 +156,7 @@ function AddForm({ closeDialog }: { closeDialog: () => void }) {
                         />
                     </Field>
                     <Field orientation="horizontal" className="justify-end">
-                        <Button type="submit" disabled={isPending}>{isPending ? 'Adding...' : 'Add'}</Button>
+                        <Button type="submit" disabled={isPending}>Add</Button>
                         <DialogClose render={
                             <Button type="button" variant="outline">Cancel</Button>
                         } />
